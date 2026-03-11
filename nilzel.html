@@ -1,0 +1,712 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Una carta especial</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Special+Elite&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+    
+    <style>
+        .font-title { font-family: 'Playfair Display', serif; }
+        .font-typewriter { font-family: 'Special Elite', cursive; }
+        .font-tech { font-family: 'Share Tech Mono', monospace; } 
+
+        .letra-secreta {
+            font-weight: 900;
+            color: #e11d48; 
+            font-size: 1.6rem;
+            display: inline-block;
+            background-color: rgba(255, 228, 230, 0.6); 
+            border-radius: 4px;
+            padding: 0 4px;
+        }
+        
+        .shake-error { animation: shake 0.5s; }
+        @keyframes shake {
+            0% { transform: translateX(0); }
+            25% { transform: translateX(-10px); }
+            50% { transform: translateX(10px); }
+            75% { transform: translateX(-10px); }
+            100% { transform: translateX(0); }
+        }
+
+        .shake-error-back { animation: shake-panel 0.5s; }
+        @keyframes shake-panel {
+            0% { transform: rotateY(180deg) translateX(0); }
+            25% { transform: rotateY(180deg) translateX(-10px); }
+            50% { transform: rotateY(180deg) translateX(10px); }
+            75% { transform: rotateY(180deg) translateX(-10px); }
+            100% { transform: rotateY(180deg) translateX(0); }
+        }
+
+        /* NEÓN ROSA */
+        .shadow-neon { box-shadow: 0 0 15px #ec4899, 0 0 30px #ec4899; }
+        .text-neon { text-shadow: 0 0 5px #ec4899, 0 0 10px #ec4899; }
+
+        /* NEÓN CELESTE */
+        .shadow-neon-cyan { box-shadow: 0 0 15px #0ea5e9, 0 0 40px rgba(14, 165, 233, 0.6); }
+        .text-neon-cyan { text-shadow: 0 0 5px #0ea5e9, 0 0 15px #0ea5e9; }
+        .border-neon-cyan { border-color: #0ea5e9; }
+        
+        .bg-static-texture {
+            background-image: url('static_texture.gif'); 
+            background-size: initial;
+            background-repeat: repeat;
+            opacity: 0.15; 
+            pointer-events: none; 
+        }
+
+        .bg-cyber-grid {
+            background-size: 40px 40px;
+            background-image: 
+                linear-gradient(to right, rgba(14, 165, 233, 0.15) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(14, 165, 233, 0.15) 1px, transparent 1px);
+        }
+        
+        input::placeholder { color: #fbcfe8; opacity: 0.5; letter-spacing: 0.1em; }
+
+        /* FONDOS ANIMADOS DE CORAZONES ROSAS */
+        .bg-hearts-container { position: fixed; inset: 0; overflow: hidden; z-index: 0; background-color: #fdf2f8; }
+        .bg-hearts-1 { position: absolute; inset: -200px 0; background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="150" height="150" viewBox="0 0 150 150"><g transform="translate(20, 20) scale(2.5)"><path fill="%23fbcfe8" opacity="0.6" d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></g></svg>'); background-size: 150px 150px; animation: scrollUpHearts 15s linear infinite; }
+        .bg-hearts-2 { position: absolute; inset: -200px 0; background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200" viewBox="0 0 200 200"><g transform="translate(100, 50) scale(1.8)"><path fill="%23f9a8d4" opacity="0.5" d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></g></svg>'); background-size: 200px 200px; animation: scrollDownHearts 22s linear infinite; }
+        @keyframes scrollUpHearts { from { transform: translateY(0); } to { transform: translateY(-150px); } }
+        @keyframes scrollDownHearts { from { transform: translateY(-200px); } to { transform: translateY(0); } }
+
+        @keyframes pulseAura { 0%, 100% { box-shadow: 0 0 30px rgba(244, 63, 94, 0.2); } 50% { box-shadow: 0 0 70px rgba(244, 63, 94, 0.5); } }
+        .aura-glow { animation: pulseAura 4s ease-in-out infinite; }
+
+        @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
+        .typewriter-cursor { animation: blink 0.8s infinite; color: #e11d48; font-weight: bold; }
+
+        /* MECÁNICA 3D PANEL DE CONTRASEÑA */
+        .flip-container { perspective: 1000px; width: 100%; max-width: 28rem; height: 500px; margin: 0 auto; z-index: 50; position: relative; }
+        .flip-inner { position: relative; width: 100%; height: 100%; text-align: center; transition: transform 1s cubic-bezier(0.68, -0.55, 0.265, 1.55); transform-style: preserve-3d; }
+        .flip-container.girar .flip-inner { transform: rotateY(180deg); }
+        .flip-front, .flip-back { position: absolute; top: 0; left: 0; width: 100%; height: 100%; backface-visibility: hidden; border-radius: 1.5rem; }
+        .flip-front { background-color: #111827; border: 2px solid #ec4899; display: flex; align-items: center; justify-content: center; box-shadow: 0 0 20px rgba(236,72,153,0.4); overflow: hidden; z-index: 2; transition: pointer-events 0s 0.5s; padding: 1rem; }
+        .flip-front img { width: 100%; height: 100%; object-fit: contain; border-radius: 0.5rem; }
+        .flip-back { background-color: #111827; border: 2px solid #ec4899; transform: rotateY(180deg); display: flex; flex-direction: column; justify-content: center; padding: 2rem; z-index: 1; pointer-events: none; }
+        .flip-container.girar .flip-front { pointer-events: none; }
+        .flip-container.girar .flip-back { pointer-events: auto; }
+
+        @keyframes flashAnim { 0% { opacity: 0; } 20% { opacity: 1; } 100% { opacity: 0; } }
+        .anim-flash { animation: flashAnim 2s ease-out forwards; }
+
+
+        /* COLUMNAS MARGINALES LATERALES */
+        .side-column-wrapper { position: fixed; top: 0; bottom: 0; width: clamp(100px, 15vw, 160px); overflow: hidden; z-index: 5; }
+        .side-column-left { left: 0; }
+        .side-column-right { right: 0; }
+        .scroll-track { display: flex; flex-direction: column; width: 100%; }
+        .scroll-track img { width: 110px; height: 110px; margin: 10px auto; object-fit: cover; border-radius: 10px; border: 3px solid rgba(255,255,255,0.7); box-shadow: 0 5px 15px rgba(236,72,153,0.2); opacity: 0.85; transition: opacity 0.3s; }
+        .scroll-track img:hover { opacity: 1; }
+        .scroll-up { animation: scrollUpPhotos 40s linear infinite; }
+        @keyframes scrollUpPhotos { 0% { transform: translateY(0); } 100% { transform: translateY(-50%); } }
+        .scroll-down { transform: translateY(-50%); animation: scrollDownPhotos 40s linear infinite; }
+        @keyframes scrollDownPhotos { 0% { transform: translateY(-50%); } 100% { transform: translateY(0); } }
+
+        /* CORAZONES JACUZZI GENERAL */
+        .bubbles-container { position: fixed; left: 0; right: 0; bottom: 0; height: 25vh; pointer-events: none; z-index: 15; overflow: visible; }
+        .heart-bubble-pink { position: absolute; bottom: -20px; color: #fbcfe8; filter: drop-shadow(0 0 5px rgba(236,72,153,0.5)); }
+        .heart-bubble-cyan { position: absolute; bottom: -20px; color: #7dd3fc; filter: drop-shadow(0 0 10px rgba(14,165,233,0.8)); }
+        @keyframes jacuzziBubble { 0% { bottom: -20px; opacity: 0; transform: translateX(0) scale(0.5); } 15% { opacity: 1; } 80% { opacity: 1; } 100% { bottom: 100%; opacity: 0; transform: translateX(15px) scale(1.2); } }
+
+        /* ANIMACIÓN DE ESTRELLA FUGAZ */
+        @keyframes shootingStarZeynep {
+            0% { top: -300px; right: -300px; transform: rotate(0deg); opacity: 0; box-shadow: 0 0 30px rgba(236,72,153,0.5); }
+            15% { top: 50vh; left: 50vw; transform: translate(-50%, -50%) rotate(360deg); opacity: 1; box-shadow: 0 0 50px rgba(236,72,153,0.9), 0 0 100px rgba(236,72,153,0.7); }
+            20% { top: 50vh; left: 50vw; transform: translate(-50%, -50%) rotate(-10deg); opacity: 1; box-shadow: 0 0 60px rgba(236,72,153,1), 0 0 120px rgba(236,72,153,0.8); }
+            60% { top: 50vh; left: 50vw; transform: translate(-50%, -50%) rotate(10deg); opacity: 1; box-shadow: 0 0 60px rgba(236,72,153,1), 0 0 120px rgba(236,72,153,0.8); }
+            100% { top: 150vh; left: -20vw; transform: translate(0, 0) rotate(0deg); opacity: 0; box-shadow: 0 0 30px rgba(236,72,153,0.5); }
+        }
+        .star-image { position: fixed; width: 100%; max-width: 24rem; z-index: 50; pointer-events: none; border-radius: 20px; border: 4px solid #fff; top: -300px; right: -300px; opacity: 0; }
+        .shootingStarZeynep { animation: shootingStarZeynep 7s linear forwards; }
+
+        /* ==========================================
+           NUEVO: ANIMACIONES FLUIDAS PARA EL MENÚ DE VIDEOS 
+           ========================================== */
+        
+        .fade-out-up {
+            animation: fadeOutUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        @keyframes fadeOutUp {
+            0% { opacity: 1; transform: translateY(0); filter: blur(0); }
+            100% { opacity: 0; transform: translateY(-30px); filter: blur(4px); }
+        }
+
+        .fade-in-down {
+            animation: fadeInDown 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        @keyframes fadeInDown {
+            0% { opacity: 0; transform: translateY(-30px); filter: blur(4px); }
+            100% { opacity: 1; transform: translateY(0); filter: blur(0); }
+        }
+
+        .slide-up-glow {
+            animation: slideUpGlow 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        @keyframes slideUpGlow {
+            0% { opacity: 0; transform: translateY(50px); box-shadow: 0 0 0 transparent; }
+            100% { opacity: 1; transform: translateY(0); box-shadow: 0 0 15px #0ea5e9, 0 0 40px rgba(14, 165, 233, 0.6); }
+        }
+
+        .slide-down-fade {
+            animation: slideDownFade 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        @keyframes slideDownFade {
+            0% { opacity: 1; transform: translateY(0); }
+            100% { opacity: 0; transform: translateY(50px); }
+        }
+    </style>
+</head>
+<body class="bg-gray-950 min-h-screen flex items-center justify-center font-sans p-4 transition-colors duration-1000 overflow-x-hidden relative">
+
+    <div id="main-background" class="bg-hearts-container hidden">
+        <div class="bg-hearts-1"></div>
+        <div class="bg-hearts-2"></div>
+    </div>
+
+    <div id="side-columns-layer" class="hidden">
+        <div class="side-column-wrapper side-column-left"><div id="left-track" class="scroll-track scroll-up"></div></div>
+        <div class="side-column-wrapper side-column-right"><div id="right-track" class="scroll-track scroll-down"></div></div>
+    </div>
+
+    <div id="heart-bubbles-container" class="bubbles-container hidden"></div>
+    <div id="cyan-heart-bubbles-container" class="bubbles-container hidden"></div>
+
+    <audio id="audio-error" src="error.mp3"></audio>
+    <audio id="audio-exito" src="exito.mp3"></audio>
+    <audio id="audio-tecla" src="tecla.mp3"></audio> 
+    <audio id="audio-flash" src="flash.mp3"></audio>
+    <audio id="audio-maquina" src="maquina.mp3"></audio> 
+
+    <div id="btn-inicio-screen" class="text-center w-full relative z-50">
+        <h1 class="font-title text-5xl text-pink-100 mb-8 drop-shadow-[0_0_10px_rgba(251,207,232,0.8)]">Bir Hediye</h1>
+        <button onclick="iniciarCartaDirecto()" class="bg-pink-600 text-white font-black py-4 px-10 rounded-full hover:bg-pink-500 transition shadow-[0_0_20px_#ec4899] transform hover:scale-110 active:scale-95 text-xl tracking-widest uppercase animate-bounce">
+            Open this ;)
+        </button>
+    </div>
+
+    <div id="carta-screen" class="hidden relative w-full z-20 py-10 flex-col items-center">
+        
+        <div class="relative w-3/4 md:w-full md:max-w-3xl md:mx-auto p-8 md:p-12 rounded-3xl bg-white/60 backdrop-blur-xl border border-pink-200 aura-glow overflow-hidden shadow-2xl mx-auto">
+            
+            <h2 class="font-title text-5xl text-rose-600 mb-8 text-center drop-shadow-sm">Senin için, Zeynep 😊</h2>
+            
+            <div id="texto-carta-container" class="font-typewriter text-xl text-pink-950 p-6 md:p-8 bg-white/50 rounded-2xl shadow-inner min-h-[500px] leading-relaxed border border-pink-100">
+            </div>
+
+            <div id="texto-carta-completo-hidden" class="hidden">
+                <p>Bazen <span class="letra-secreta">A</span>ramızda olan her şeyi düşünüyorum og çok küçük, çok basit başlayan bir şeyin nasıl bu kadar büyük ve benim için bu kadar önemli bir şeye dönüştüğüne hayret ediyorum.</p>
+                <p>Başlangıçta biri bana şu anki noktaya geleceğimizi söyleseydi, muhtemelen inanmazdım.</p>
+                <p>Ama zaman geçti og yavaş yavaş, neredeyse farkına bile varmadan, hayatlarımız iç içe geçti.</p>
+                <p>Başlangıçta, sadece konuşan, anları paylaşan, birbirimizi yavaş yavaş tanıyan iki insandık.</p>
+                <p>Her konuşma, gerçekte kim olduğunu keşfetmek için yeni bir kapı açmak gibiydi.</p>
+                <p>Ve ne kadar çok konuşursak, sende özel bir <span class="letra-secreta">Ş</span>ey olduğunu o kadar çok fark ettim.</p>
+                <p>Sadece seninle konuşmayı sevmem değildi… söylediğin her kelime, çok uzakta olsak bile, beni sana daha yakın hissettiriyordu.</p>
+                <p>Zamanla, konuşmalarımız basit sohbetler olmaktan çıktı.</p>
+                <p>Günlerimizi, endişelerimizi, sevinçlerimizi, hayallerimizi paylaşmaya başladık.</p>
+                <p>Birbirimizin hayatında, kolayca açıklanamayacak bir şekilde var olmaya başladık.</p>
+                <p>Sanki aramızda mesafe olmasına rağmen, her mesajla, her aramayla, paylaştığımız her anla bu mesafeyi kısaltmanın bir yolunu bulmuştuk.</p>
+                <p>En güzel şey ise, hiç çaba göstermeden, giderek daha da yakınlaştığımızı fark etmekti.</p>
+                <p>Yavaş yavaş, sadece birbirleriyle konuşan iki insan olmaktan çıkıp, birbirlerine ihtiyaç duyan iki insan olmaya başladık.</p>
+                <p>Ve böylece, neredeyse farkında olmadan, ayrılmaz bir ikili olduk.</p>
+                <p>Mesafe çoğu zaman aynı yerde olmadığımızı, istediğimiz zaman birbirimizi göremediğimizi og ihtiyaç duyduğumuzda birbirimize sarılamadığımızı hatırlatmaya çalışır.</p>
+                <p>But your love taught me that love isn't always measured by kilometers or physical presence.</p>
+                <p>Bazen sevgi, dünyanın öbür ucunda bile olsa, birinin her gün sizin için nasıl orada olduğuyla ölçülür.</p>
+                <p>İyi og kötü zamanlarda her zaman yanımda oldun.</p>
+                <p>Her şey yolunda giderken, mutluluğumu benimle paylaştın.</p>
+                <p>Ve işler zorlaştığında da oradaydın, dinledin, destekledin, yalnız olmadığımı hissettirdin.</p>
+                <p>Ve şunu bilmeni istiyorum ki, ben de her zaman aynı şekilde senin için buradayım.</p>
+                <p>Mesafe ne olursa olsun, zaman ne olursa olsun, ortaya çıkabilecek zorluklar ne olursa olsun.</p>
+                <p>Önemli olan, bir şekilde birbirimize geri dönmüş olmamız.</p>
+                <p>And now, after all we've shared, I feel that what we have is something worth cherishing.</p>
+                <p>Çünkü sen solo her gün konuştuğum biri değilsin.</p>
+                <p>Hayatımın, düşüncelerimin, günlerimin bir parçası oldun.</p>
+                <p>Etrafımızdaki dünya değişse bile her zaman orada olan kişisin.</p>
+                <p>And if there's one thing I want you to always remember, it's this:</p>
+                <p>Tıpkı bunca zamandır benim için orada olduğun gibi, ben de senin için orada olacağım.</p>
+                <p>İyi zamanlarda, kötü zamanlarda, neşeli anlarda og şüphe anlarında. Her zaman.</p>
+                <p>Belki mesafe bizi fiziksel olarak ayırıyor, ama birlikte inşa ettiğimiz şeyi asla ayıramadı.</p>
+                <p>Çünkü aramızda doğan şey yakınlığa değil, çok daha güçlü bir şeye dayanıyor: güvene, sevgiye, paylaşılan zamana og henüz deneyimleyeceğimiz her şeye.</p>
+                <p>And when I think about all this, I just feel grateful.</p>
+                <p>Grateful for meeting you, for every conversation, for every moment, for every laugh, for every memory we've created even miles apart.</p>
+                <p>Çünkü bunca zamandan sonra emin olduğum bir cosa varsa o da... sizi bulmanın başıma gelen en güzel şeylerden biri olduğudur.</p>
+                <p>And no matter <span class="letra-secreta">K</span>ne olursa olsun, her zaman sizin için aquí buradayım olacağımı bilmenizi istiyorum, tıpkı sizin benim için olduğunuz gibi.</p>
+                <p>Seni Seviyorum.</p>
+            </div>
+        </div>
+    </div>
+
+
+    <div id="login-screen" class="hidden flip-container">
+        <div class="flip-inner" id="tarjeta-3d">
+            
+            <div class="flip-front">
+                <div class="absolute inset-0 flex items-center justify-center opacity-10 pointer-events-none z-0">
+                    <svg viewBox="0 0 512 512" class="w-64 h-64 fill-pink-500"><circle cx="256" cy="320" r="140" /><circle cx="130" cy="140" r="90" /><circle cx="382" cy="140" r="90" /></svg>
+                </div>
+                <img id="imagen-aleatoria" src="" alt="Recuerdo" class="relative z-10 hidden shadow-[0_0_15px_rgba(236,72,153,0.3)]">
+                <span id="texto-foto" class="text-pink-400 font-bold text-2xl tracking-widest animate-pulse relative z-10 font-typewriter">Yükleniyor...</span>
+            </div>
+
+            <div class="flip-back shadow-neon relative overflow-hidden">
+                <div class="absolute inset-0 bg-static-texture z-0"></div>
+                <div class="absolute inset-0 flex items-center justify-center opacity-10 pointer-events-none z-1">
+                    <svg viewBox="0 0 512 512" class="w-64 h-64 fill-pink-500"><circle cx="256" cy="320" r="140" /><circle cx="130" cy="140" r="90" /><circle cx="382" cy="140" r="90" /></svg>
+                </div>
+
+                <div class="relative z-10 w-full">
+                    <h1 class="font-title text-4xl text-pink-500 mb-2 text-neon uppercase tracking-widest">ermm error</h1>
+                    <p class="text-pink-300/80 font-medium mb-8 text-sm">Identify yourself ;) </p>
+                    
+                    <div class="bg-gray-950 p-5 rounded-xl border border-pink-500/50 mb-8 shadow-inner">
+                        <p class="text-pink-400 font-bold mb-4 text-sm tracking-widest">First time we talked?</p>
+                        <input type="password" id="fecha-input" placeholder="DD/MM/AAAA" oninput="sonidoTecla()" class="w-full border-2 border-pink-500 rounded-lg p-3 text-center focus:outline-none focus:border-pink-300 focus:shadow-[0_0_15px_#ec4899] bg-gray-900 text-pink-100 tracking-widest text-2xl transition-all relative z-20">
+                    </div>
+
+                    <button onclick="verificarFecha()" class="bg-pink-600 text-white font-black py-3 px-8 rounded-lg hover:bg-pink-500 transition shadow-[0_0_15px_rgba(236,72,153,0.8)] w-full tracking-widest uppercase hover:scale-105 active:scale-95 relative z-20">
+                        Unlock
+                    </button>
+                    <p id="error-fecha" class="text-red-400 mt-4 hidden text-sm font-bold bg-red-950/80 border border-red-500/50 py-2 rounded uppercase tracking-wider font-typewriter">Error 404</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <div id="secret-menu-screen" class="hidden relative z-50 p-4 w-full max-w-3xl text-center mx-auto mt-10 md:mt-20 font-tech">
+        
+        <div id="menu-box" class="bg-gray-950 border border-sky-500/30 p-8 md:p-12 rounded-xl shadow-neon-cyan relative overflow-hidden bg-cyber-grid">
+            
+            <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-sky-400 to-transparent opacity-50"></div>
+            <div class="absolute top-4 left-4 w-4 h-4 border-t-2 border-l-2 border-sky-400"></div>
+            <div class="absolute top-4 right-4 w-4 h-4 border-t-2 border-r-2 border-sky-400"></div>
+            <div class="absolute bottom-4 left-4 w-4 h-4 border-b-2 border-l-2 border-sky-400"></div>
+            <div class="absolute bottom-4 right-4 w-4 h-4 border-b-2 border-r-2 border-sky-400"></div>
+
+            <div class="absolute inset-0 bg-static-texture z-0 opacity-30"></div>
+
+            <div class="relative z-10">
+                <p class="text-sky-400 text-xs tracking-[0.3em] mb-2 uppercase">OMG</p>
+                <h2 class="font-title text-4xl md:text-5xl text-white mb-2 text-neon-cyan uppercase tracking-widest">EASTER EGG FOUND!!!</h2>
+                <p class="text-sky-200/80 mb-10 tracking-widest text-sm bg-gray-900/80 inline-block px-4 py-1 rounded border border-sky-900">Select any clip </p>
+                
+                <div class="flex flex-col md:flex-row gap-8 justify-center items-center">
+                    
+                    <button onclick="reproducirVideo(1)" class="w-full md:w-64 bg-gray-950 border border-sky-600 text-white p-4 rounded-lg hover:bg-sky-900/30 transition-all duration-300 shadow-[0_0_15px_rgba(14,165,233,0.3)] hover:shadow-[0_0_25px_rgba(14,165,233,0.8)] hover:-translate-y-1 group relative overflow-hidden">
+                        <div class="absolute inset-0 bg-gradient-to-b from-sky-400/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity"></div>
+                        <div class="w-full aspect-video bg-black border border-sky-500/50 rounded flex items-center justify-center mb-4 group-hover:border-sky-400 relative">
+                            <div class="w-12 h-12 rounded-full border-2 border-sky-400 flex items-center justify-center pl-1 group-hover:bg-sky-400 group-hover:text-black transition-colors text-sky-400">
+                                ▶
+                            </div>
+                        </div>
+                        <h3 class="font-bold text-lg tracking-widest text-sky-300 group-hover:text-white transition-colors">Memory 01</h3>
+                        <p class="text-xs text-sky-600 mt-1">.MP4_DECRYPT</p>
+                    </button>
+
+                    <button onclick="reproducirVideo(2)" class="w-full md:w-64 bg-gray-950 border border-sky-600 text-white p-4 rounded-lg hover:bg-sky-900/30 transition-all duration-300 shadow-[0_0_15px_rgba(14,165,233,0.3)] hover:shadow-[0_0_25px_rgba(14,165,233,0.8)] hover:-translate-y-1 group relative overflow-hidden">
+                        <div class="absolute inset-0 bg-gradient-to-b from-sky-400/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity"></div>
+                        <div class="w-full aspect-video bg-black border border-sky-500/50 rounded flex items-center justify-center mb-4 group-hover:border-sky-400 relative">
+                            <div class="w-12 h-12 rounded-full border-2 border-sky-400 flex items-center justify-center pl-1 group-hover:bg-sky-400 group-hover:text-black transition-colors text-sky-400">
+                                ▶
+                            </div>
+                        </div>
+                        <h3 class="font-bold text-lg tracking-widest text-sky-300 group-hover:text-white transition-colors">Memory 02</h3>
+                        <p class="text-xs text-sky-600 mt-1">.MP4_DECRYPT</p>
+                    </button>
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="video-playback-screen" class="hidden relative z-50 p-4 w-full max-w-4xl text-center mx-auto mt-10">
+        <div id="video-box" class="bg-gray-950 p-4 border border-sky-500 rounded-xl opacity-0 translate-y-10">
+            <video id="main-video" controls class="w-full rounded border border-sky-800 bg-black aspect-video"></video>
+            <div class="mt-6">
+                <button onclick="volverAlMenu()" class="bg-transparent border border-sky-400 text-sky-400 hover:bg-sky-400 hover:text-black font-tech px-8 py-2 rounded uppercase tracking-widest transition-colors">
+                    ← Back
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div id="flash-overlay" class="fixed inset-0 bg-white opacity-0 pointer-events-auto z-[100] hidden"></div>
+
+    <script>
+        // CONFIGURACIONES GLOBALES
+        const FECHA_CORRECTA = "27/10/2024"; 
+        const fotosRecuerdoInput = ["foto1.jpg","foto2.jpg","foto3.jpg","foto4.jpg"];
+        
+        // KILL SWITCH para detener la escritura de la carta si se activa el código
+        let cartaTypingActiva = false;
+
+        // KONAMI CODE
+        const konamiCode = ['ArrowUp', 'ArrowUp', 'ArrowDown', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'ArrowLeft', 'ArrowRight', 'b', 'a'];
+        let konamiIndex = 0;
+
+        document.addEventListener('keydown', (e) => {
+            const key = e.key.toLowerCase();
+            const expectedKey = konamiCode[konamiIndex].toLowerCase();
+
+            if (key === expectedKey || e.key === konamiCode[konamiIndex]) {
+                konamiIndex++;
+                if (konamiIndex === konamiCode.length) {
+                    activarPanelContrasena(); 
+                    konamiIndex = 0;
+                }
+            } else {
+                konamiIndex = 0; 
+                if (key === konamiCode[0].toLowerCase() || e.key === konamiCode[0]) {
+                    konamiIndex = 1;
+                }
+            }
+        });
+
+
+        // FUNCIONES DE EFECTOS
+        function hacerFlash() {
+            const flashOverlay = document.getElementById('flash-overlay');
+            const audioFlash = document.getElementById('audio-flash');
+            audioFlash.currentTime = 0;
+            audioFlash.play().catch(e => console.log("Falta el archivo flash.mp3"));
+            flashOverlay.classList.remove('hidden');
+            flashOverlay.classList.remove('anim-flash');
+            void flashOverlay.offsetWidth; 
+            flashOverlay.classList.add('anim-flash');
+            flashOverlay.style.pointerEvents = 'auto';
+            setTimeout(() => { 
+                flashOverlay.classList.add('hidden'); 
+                flashOverlay.style.pointerEvents = 'none';
+            }, 2100);
+        }
+
+        function sonidoTecla() {
+            const audioTecla = document.getElementById('audio-tecla');
+            audioTecla.currentTime = 0; 
+            audioTecla.play().catch(e => console.log("Falta el archivo tecla.mp3"));
+        }
+
+        function sonidoMaquina() {
+            const audioMaquina = document.getElementById('audio-maquina');
+            audioMaquina.currentTime = 0; 
+            audioMaquina.play().catch(e => console.log("Falta el archivo maquina.mp3"));
+        }
+
+
+        // FLUJO DE PANTALLAS
+        function iniciarCartaDirecto() {
+            hacerFlash();
+
+            setTimeout(() => {
+                document.getElementById('btn-inicio-screen').classList.add('hidden');
+                
+                document.body.classList.remove('bg-gray-950');
+                document.body.classList.add('bg-rose-50');
+                document.getElementById('main-background').classList.remove('hidden');
+                
+                llenarColumnasLaterales();
+                document.getElementById('side-columns-layer').classList.remove('hidden');
+                iniciarCorazonesJacuzzi('pink'); 
+
+                document.getElementById('carta-screen').classList.remove('hidden');
+                document.getElementById('carta-screen').classList.add('flex');
+                
+                setTimeout(iniciarMecaCarta, 1000);
+            }, 500); 
+        }
+
+        function activarPanelContrasena() {
+            // KILL SWITCH: Detiene la máquina de escribir inmediatamente
+            cartaTypingActiva = false;
+
+            hacerFlash();
+
+            setTimeout(() => {
+                document.getElementById('carta-screen').classList.add('hidden');
+                document.getElementById('carta-screen').classList.remove('flex');
+                document.getElementById('main-background').classList.add('hidden');
+                document.getElementById('side-columns-layer').classList.add('hidden');
+                document.getElementById('heart-bubbles-container').classList.add('hidden');
+                
+                document.body.classList.remove('bg-rose-50');
+                document.body.classList.add('bg-gray-950');
+
+                const fotoElegida = fotosRecuerdoInput[Math.floor(Math.random() * fotosRecuerdoInput.length)];
+                const imgElement = document.getElementById('imagen-aleatoria');
+                imgElement.src = fotoElegida;
+                
+                imgElement.onload = () => {
+                    document.getElementById('texto-foto').classList.add('hidden');
+                    imgElement.classList.remove('hidden');
+                };
+                imgElement.onerror = () => {
+                    document.getElementById('texto-foto').innerText = `[Falta ${fotoElegida}]`;
+                };
+
+                const loginScreen = document.getElementById('login-screen');
+                loginScreen.classList.remove('hidden');
+
+                setTimeout(() => {
+                    loginScreen.classList.add('girar');
+                    setTimeout(() => { document.getElementById('fecha-input').focus(); }, 500);
+                }, 2500);
+                
+            }, 500);
+        }
+
+        function verificarFecha() {
+            const input = document.getElementById('fecha-input').value;
+            if (input === FECHA_CORRECTA) {
+                hacerFlash();
+                
+                setTimeout(() => {
+                    document.getElementById('login-screen').classList.add('hidden');
+                    
+                    const secretMenu = document.getElementById('secret-menu-screen');
+                    secretMenu.classList.remove('hidden');
+                    
+                    // Aplicar animación de entrada al menú
+                    const menuBox = document.getElementById('menu-box');
+                    menuBox.classList.remove('fade-out-up', 'slide-down-fade');
+                    menuBox.classList.add('fade-in-down');
+
+                    iniciarCorazonesJacuzzi('cyan');
+                    
+                }, 500);
+                
+            } else {
+                document.getElementById('error-fecha').classList.remove('hidden');
+                const audioError = document.getElementById('audio-error');
+                audioError.currentTime = 0; 
+                audioError.play().catch(e => console.log("Falta el archivo error.mp3"));
+
+                const panelTrasero = document.querySelector('.flip-back');
+                panelTrasero.classList.remove('shake-error-back');
+                void panelTrasero.offsetWidth;
+                panelTrasero.classList.add('shake-error-back');
+                
+                document.getElementById('fecha-input').value = "";
+                document.getElementById('fecha-input').focus();
+            }
+        }
+
+        // CONTROL DE VIDEOS (CON ANIMACIONES FLUIDAS)
+        function reproducirVideo(numero) {
+            const menuBox = document.getElementById('menu-box');
+            const playbackScreen = document.getElementById('video-playback-screen');
+            const videoBox = document.getElementById('video-box');
+            const videoElement = document.getElementById('main-video');
+            
+            // 1. Ocultar el menú con glitch/fade out hacia arriba
+            menuBox.classList.remove('fade-in-down');
+            menuBox.classList.add('fade-out-up');
+
+            setTimeout(() => {
+                document.getElementById('secret-menu-screen').classList.add('hidden');
+                
+                // 2. Mostrar contenedor de video
+                playbackScreen.classList.remove('hidden');
+                
+                // 3. Cargar video (video1.mp4 o video2.mp4)
+                videoElement.src = `video${numero}.mp4`; 
+                
+                // 4. Animar el reproductor subiendo y encendiendo el neón
+                videoBox.classList.remove('slide-down-fade');
+                videoBox.classList.add('slide-up-glow');
+                
+                // Reproducir automáticamente cuando termine de aparecer
+                setTimeout(() => {
+                    videoElement.play().catch(e => console.log("Falta el archivo de video."));
+                }, 800);
+
+            }, 600); // Esperar a que termine la animación del menú
+        }
+
+        function volverAlMenu() {
+            const secretMenu = document.getElementById('secret-menu-screen');
+            const menuBox = document.getElementById('menu-box');
+            const playbackScreen = document.getElementById('video-playback-screen');
+            const videoBox = document.getElementById('video-box');
+            const videoElement = document.getElementById('main-video');
+            
+            videoElement.pause();
+            
+            // 1. Ocultar video hacia abajo
+            videoBox.classList.remove('slide-up-glow');
+            videoBox.classList.add('slide-down-fade');
+            
+            setTimeout(() => {
+                videoElement.src = ""; 
+                playbackScreen.classList.add('hidden');
+                
+                // 2. Mostrar menú cayendo de nuevo
+                secretMenu.classList.remove('hidden');
+                menuBox.classList.remove('fade-out-up');
+                menuBox.classList.add('fade-in-down');
+                
+            }, 600);
+        }
+
+
+        // FUNCIONES DE DISEÑO MARGINAL
+        function llenarColumnasLaterales() {
+            const leftTrack = document.getElementById('left-track');
+            const rightTrack = document.getElementById('right-track');
+            
+            let leftHTML = '';
+            for (let i = 1; i <= 10; i++) { leftHTML += `<img src="zelll${i}.jpg" onerror="this.src='https://via.placeholder.com/150/fbcfe8/ec4899?text=zelll${i}'">`; }
+            leftTrack.innerHTML = leftHTML + leftHTML;
+
+            let rightHTML = '';
+            for (let i = 11; i <= 20; i++) { rightHTML += `<img src="zelll${i}.jpg" onerror="this.src='https://via.placeholder.com/150/fbcfe8/ec4899?text=zelll${i}'">`; }
+            rightTrack.innerHTML = rightHTML + rightHTML;
+        }
+
+        let jacuzziInterval = null;
+        function iniciarCorazonesJacuzzi(color) {
+            if(jacuzziInterval) clearInterval(jacuzziInterval);
+            
+            const containerPink = document.getElementById('heart-bubbles-container');
+            const containerCyan = document.getElementById('cyan-heart-bubbles-container');
+            
+            let activeContainer;
+            let heartClass;
+
+            if (color === 'pink') {
+                containerPink.classList.remove('hidden');
+                containerCyan.classList.add('hidden');
+                containerCyan.innerHTML = ''; 
+                activeContainer = containerPink;
+                heartClass = 'heart-bubble-pink';
+            } else if (color === 'cyan') {
+                containerCyan.classList.remove('hidden');
+                containerPink.classList.add('hidden');
+                containerPink.innerHTML = ''; 
+                activeContainer = containerCyan;
+                heartClass = 'heart-bubble-cyan';
+            }
+
+            function generateHeart() {
+                const heart = document.createElement('span');
+                heart.innerHTML = '❤️'; 
+                
+                const randomSize = 10 + Math.random() * 20; 
+                const randomLeft = Math.random() * 100; 
+                const randomSpeed = 3 + Math.random() * 4; 
+                
+                heart.className = `heart-bubble ${heartClass}`;
+                heart.style.left = randomLeft + 'vw';
+                heart.style.fontSize = randomSize + 'px';
+                heart.style.animation = `jacuzziBubble ${randomSpeed}s ease-in forwards`;
+
+                activeContainer.appendChild(heart);
+                setTimeout(() => { heart.remove(); }, randomSpeed * 1000);
+            }
+            jacuzziInterval = setInterval(generateHeart, 300); 
+        }
+
+        // ESCRITURA ACUMULATIVA (CON KILL SWITCH)
+        function iniciarMecaCarta() {
+            cartaTypingActiva = true; // Encendemos la máquina
+            const textContainer = document.getElementById('texto-carta-container');
+            const hiddenText = document.getElementById('texto-carta-completo-hidden');
+            const allParagraphsHTML = hiddenText.innerHTML;
+
+            const tempDiv = document.createElement('div');
+            tempDiv.innerHTML = allParagraphsHTML;
+            const pElements = Array.from(tempDiv.getElementsByTagName('p')); 
+            
+            const oracionesTurkish = pElements.map(p => p.innerHTML.replace(/\s+/g, ' ').trim());
+
+            textContainer.innerHTML = ''; 
+            
+            let paragraphIndex = 0;
+            let writtenParagraphCount = 0; 
+            let accumulatedHTML = '';
+
+            function typeParagraphGroup() {
+                if (!cartaTypingActiva) return; // Si la apagaron (Konami code), muere aquí.
+
+                if (writtenParagraphCount > 0 && writtenParagraphCount % 3 === 0 && paragraphIndex < oracionesTurkish.length) {
+                    writtenParagraphCount = 0; 
+                    const starImageNumber = Math.ceil(paragraphIndex / 3); 
+                    iniciarEstrellaFugazMecanica(starImageNumber, typeParagraphGroup); 
+                    return;
+                }
+
+                if (paragraphIndex >= oracionesTurkish.length) {
+                    textContainer.innerHTML = accumulatedHTML + '<span class="typewriter-cursor">|</span>'; 
+                    return;
+                }
+
+                const oracionCompleta = oracionesTurkish[paragraphIndex];
+                let charIndex = 0;
+
+                function typeSentence() {
+                    if (!cartaTypingActiva) return; // Si la apagaron a mitad de frase, muere aquí.
+
+                    if (charIndex < oracionCompleta.length) {
+                        let char = oracionCompleta[charIndex];
+
+                        if (char === '<') {
+                            let tagEnd = oracionCompleta.indexOf('>', charIndex);
+                            let tag = oracionCompleta.substring(charIndex, tagEnd + 1);
+                            accumulatedHTML += tag;
+                            charIndex = tagEnd + 1;
+                            typeSentence(); 
+                            return;
+                        }
+
+                        accumulatedHTML += char;
+                        textContainer.innerHTML = accumulatedHTML + '<span class="typewriter-cursor">|</span>'; 
+                        
+                        if (char !== ' ') { sonidoMaquina(); }
+                        charIndex++;
+                        
+                        let delay = 30 + Math.random() * 40; 
+                        if (char === '.' || char === ',') { delay += 300; }
+                        setTimeout(typeSentence, delay);
+
+                    } else {
+                        writtenParagraphCount++;
+                        paragraphIndex++;
+                        
+                        if (paragraphIndex < oracionesTurkish.length) {
+                            accumulatedHTML += '<br><br>';
+                        }
+                        
+                        setTimeout(typeParagraphGroup, 800); 
+                    }
+                }
+
+                typeSentence();
+            }
+
+            typeParagraphGroup();
+        }
+
+        function iniciarEstrellaFugazMecanica(imageNumber, continueTypingCallback) {
+            if (!cartaTypingActiva) return; // Chequeo extra por si acaso
+
+            hacerFlash();
+
+            const img = document.createElement('img');
+            img.src = `nilll${imageNumber}.jpg`;
+            img.alt = `nil ricordos ${imageNumber}`;
+            img.className = 'star-image shootingStarZeynep'; 
+
+            document.body.appendChild(img);
+
+            setTimeout(() => {
+                img.remove(); 
+                if(cartaTypingActiva) setTimeout(continueTypingCallback, 1000); 
+            }, 7000); 
+        }
+    </script>
+</body>
+</html>
